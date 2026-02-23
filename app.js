@@ -1,50 +1,51 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+// app.js - User/Player Platform
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+import { getDatabase, ref, get, onValue } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
 
+// Firebase configuration (অ্যাডমিন ও এজেন্টের সাথে মিল রাখা হয়েছে)
 const firebaseConfig = {
     apiKey: "AIzaSyCgYX1nwmQeOisH7q9ab2AAgRY92AV_JBs",
     authDomain: "ag-vallkey.firebaseapp.com",
+    databaseURL: "https://ag-vallkey-default-rtdb.firebaseio.com/",
     projectId: "ag-vallkey",
-    storageBucket: "ag-vallkey.firebasestorage.app",
+    storageBucket: "ag-vallkey.appspot.com",
     messagingSenderId: "130855818425",
     appId: "1:130855818425:web:f3b79bf42852bde07bf768",
     measurementId: "G-9K8EQ92HC1"
 };
 
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const db = getDatabase(app);
 
 document.addEventListener('DOMContentLoaded', () => {
     // UI Elements
     const loginForm = document.getElementById('login-form');
     const loggedInPanel = document.getElementById('logged-in-panel');
     const appContainer = document.getElementById('app-container');
-    const settingsSidebar = document.getElementById('settings-sidebar');
-    const btnSetting = document.getElementById('btn-setting');
-    const btnCloseSettings = document.getElementById('btn-close-settings');
     const loginError = document.getElementById('login-error');
+    const balanceDisplay = document.querySelector('.bal-value');
 
-    // Authentication Elements
+    // Authentication Input
     const usernameInput = document.getElementById('username');
     const passwordInput = document.getElementById('password');
-    const captchaInput = document.getElementById('captcha-input');
     const btnLogin = document.getElementById('btn-login');
 
     // Templates
     const landingTemplate = document.getElementById('landing-view-template').content;
     const dashboardTemplate = document.getElementById('dashboard-view-template').content;
 
-    // View State
     let isLoggedIn = false;
+    let currentUser = null;
 
-    // Initialize View
+    // ১. ভিউ রেন্ডারিং ফাংশন
     function renderView() {
         appContainer.innerHTML = '';
         if (isLoggedIn) {
             loginForm.style.display = 'none';
             loggedInPanel.style.display = 'flex';
             appContainer.appendChild(dashboardTemplate.cloneNode(true));
-            populateDashboardEvents();
+            populatePremiumEvents(); // প্রিমিয়াম গেম লোড
+            startBalanceSync();      // ব্যালেন্স সিঙ্ক্রোনাইজেশন শুরু
         } else {
             loginForm.style.display = 'flex';
             loggedInPanel.style.display = 'none';
@@ -52,85 +53,85 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Attempt Login
-    btnLogin.addEventListener('click', () => {
-        const u = usernameInput.value;
+    // ২. রিয়েল-টাইম ডাটাবেজ লগইন লজিক
+    btnLogin.addEventListener('click', async () => {
+        const u = usernameInput.value.trim();
         const p = passwordInput.value;
-        const c = captchaInput.value;
-
-        // Reset error
-        loginError.style.display = 'none';
-        loginError.textContent = '';
 
         if (!u || !p) {
-            loginError.textContent = 'Please enter username and password.';
-            loginError.style.display = 'block';
+            showError('Username and password required.');
             return;
         }
 
-        // Hardcoded verification as requested (Si000/abcd1234)
-        if (u === 'Si000' && p === 'abcd1234') {
-            isLoggedIn = true;
-            renderView();
-            document.body.style.backgroundColor = '#d2dce3';
+        const userRef = ref(db, 'users/' + u);
+        const snapshot = await get(userRef);
+
+        if (snapshot.exists()) {
+            const userData = snapshot.val();
+            if (userData.password === p) {
+                isLoggedIn = true;
+                currentUser = u;
+                renderView();
+                document.body.style.backgroundColor = '#d2dce3';
+            } else {
+                showError('Invalid password.');
+            }
         } else {
-            loginError.textContent = 'Invalid username or password.';
-            loginError.style.display = 'block';
+            showError('User not found.');
         }
     });
 
-    // Settings Panel Toggle
-    btnSetting.addEventListener('click', () => {
-        if (settingsSidebar.style.display === 'none' || settingsSidebar.style.display === '') {
-            settingsSidebar.style.display = 'block';
-        } else {
-            settingsSidebar.style.display = 'none';
-        }
-    });
+    // ৩. রিয়েল-টাইম ব্যালেন্স আপডেট (অ্যাডমিন/এজেন্ট পয়েন্ট পাঠালে এখানে অটো আপডেট হবে)
+    function startBalanceSync() {
+        if (!currentUser) return;
+        const balRef = ref(db, `users/${currentUser}/points`);
+        onValue(balRef, (snapshot) => {
+            const points = snapshot.val() || 0;
+            if (balanceDisplay) {
+                balanceDisplay.textContent = parseFloat(points).toFixed(2);
+            }
+        });
+    }
 
-    btnCloseSettings.addEventListener('click', () => {
-        settingsSidebar.style.display = 'none';
-    });
-
-    // Generate dummy events for dashboard
-    function populateDashboardEvents() {
+    // ৪. প্রিমিয়াম গেম ডিসপ্লে ফাংশন
+    function populatePremiumEvents() {
         const eventsList = document.getElementById('events-list');
         if (!eventsList) return;
 
-        const fakeEvents = [
-            { name: "Sydney Sixers SRL T20 v Perth Scorchers SRL T20", date: "07/02/2026", time: "14:30" },
-            { name: "Kolkata Knight Riders SRL T20 v Rajasthan Royals SRL", date: "07/02/2026", time: "18:00" },
-            { name: "Sydney Thunder SRL T20 v Melbourne Renegades SRL", date: "09/02/2026", time: "09:15" },
-            { name: "Adelaide Strikers SRL T20 v Melbourne Stars SRL T20", date: "11/02/2026", time: "20:00" },
-            { name: "Perth Scorchers SRL T20 v Adelaide Strikers SRL T20", date: "12/02/2026", time: "16:45" }
+        const premiumGames = [
+            { name: "KKR vs MI (IPL T20)", status: "LIVE", vol: "1.2M", back: "1.92", lay: "1.94" },
+            { name: "BD vs IND (Asia Cup)", status: "19:30", vol: "850K", back: "2.10", lay: "2.12" },
+            { name: "Man City vs Arsenal", status: "LIVE", vol: "3.1M", back: "1.55", lay: "1.57" }
         ];
 
-        fakeEvents.forEach(ev => {
+        eventsList.innerHTML = '';
+        premiumGames.forEach(game => {
             const row = document.createElement('div');
             row.className = 'event-row';
             row.innerHTML = `
                 <div class="event-info">
-                    <span class="event-name">${ev.name}</span>
-                    <span class="event-date">${ev.date} ${ev.time}</span>
+                    <span class="event-name" style="font-weight:700; color:#0284c7;">${game.name}</span>
+                    <span class="event-date" style="color:${game.status === 'LIVE' ? 'red' : '#888'}">${game.status}</span>
                 </div>
-                <div class="matched-vol">USD 0</div>
-                <div class="odds-box back">1.85</div>
-                <div class="odds-box back">2.10</div>
-                <div class="odds-box lay">3.50</div>
+                <div class="matched-vol">${game.vol}</div>
+                <div class="odds-box back">${game.back}</div>
+                <div class="odds-box lay">${game.lay}</div>
+                <div class="odds-box back">Draw</div>
             `;
             eventsList.appendChild(row);
         });
     }
 
-    // Clock update
-    const clock = document.getElementById('clock');
-    if (clock) {
-        setInterval(() => {
-            const now = new Date();
-            clock.textContent = 'GMT+5:30 ' + now.toLocaleTimeString();
-        }, 1000);
+    function showError(msg) {
+        loginError.textContent = msg;
+        loginError.style.display = 'block';
     }
 
-    // Render initial view
+    // ৫. ঘড়ি আপডেট
+    setInterval(() => {
+        const clock = document.getElementById('clock');
+        if (clock) clock.textContent = 'GMT+5:30 ' + new Date().toLocaleTimeString();
+    }, 1000);
+
     renderView();
 });
