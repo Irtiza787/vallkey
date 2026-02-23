@@ -1,0 +1,401 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Base Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* Top Header */
+.header-top {
+    background: #fbb03b;
+    /* Mustard Yellow */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.header-logo .com {
+    color: #e62c2f;
+    font-size: 14px;
+    font-weight: bold;
+    margin-right: 2px;
+}
+
+.header-logo h1 {
+    font-size: 28px;
+    color: #000;
+    letter-spacing: 1px;
+}
+
+.header-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.badge {
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.badge.black {
+    background: #000;
+    color: #fff;
+}
+
+.badge.blue {
+    background: #428bca;
+    color: #fff;
+    font-size: 10px;
+}
+
+.btn-refresh {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+/* Sub Navigation (Dark) */
+.sub-nav {
+    background: #2a2a2a;
+    color: #bbb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+}
+
+.nav-left .hamburger {
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    padding: 0 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    height: 40px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-right: 20px;
+    font-size: 13px;
+}
+
+.nav-right .logout {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 90px;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid #ccc;
+    display: none;
+    /* hidden by default, toggled via JS */
+    z-index: 100;
+}
+
+.sidebar.show {
+    display: block;
+}
+
+.sidebar-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: #f4f4f4;
+    font-weight: bold;
+}
+
+/* Dashboard Main Content */
+.dashboard-content {
+    margin: 0 auto;
+    width: 95%;
+    max-width: 1400px;
+}
+
+.news-bar {
+    background: #19232e;
+    color: #fff;
+    padding: 8px 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.toolbar-left,
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input-wrapper {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+}
+
+.search-input-wrapper input {
+    border: none;
+    outline: none;
+    margin-left: 5px;
+}
+
+.btn-yellow {
+    background: #fbb03b;
+    color: #000;
+    font-weight: bold;
+    padding: 7px 15px;
+    border-radius: 3px;
+}
+
+.btn-grey {
+    background: #e6e6e6;
+    border: 1px solid #ccc;
+    padding: 7px 15px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.btn-grey.square {
+    padding: 7px 10px;
+}
+
+.status-filter {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-filter select {
+    padding: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: flex;
+    margin-top: 20px;
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ccc;
+}
+
+.card {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid #eee;
+}
+
+.card:last-child {
+    border-right: none;
+}
+
+.card .label {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.card .value {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card .value.red {
+    color: #d9534f;
+}
+
+/* Data Table */
+.table-container {
+    background: #fff;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+    border-bottom: 1px solid #eee;
+    padding: 12px 10px;
+    text-align: left;
+}
+
+.data-table th {
+    background: #f9f9f9;
+    color: #555;
+    font-weight: normal;
+}
+
+.data-table a {
+    text-decoration: none;
+    color: #337ab7;
+}
+
+.exposure-box.red {
+    background: #f2dede;
+    color: #a94442;
+    padding: 3px 6px;
+    border-radius: 3px;
+}
+
+.status-badge {
+    background: #dff0d8;
+    color: #3c763d;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.status-badge .dot {
+    width: 6px;
+    height: 6px;
+    background: #3c763d;
+    border-radius: 50%;
+}
+
+.action-cell .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    width: 60px;
+}
+
+.action-cell button {
+    background: #e6e6e6;
+    border: 1px solid #ccc;
+    width: 25px;
+    height: 25px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    /* hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-content {
+    background: #f4f4f4;
+    width: 400px;
+    border-radius: 5px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    color: #333;
+}
+
+.close-btn {
+    background: transparent;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.modal-form .form-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.modal-form label {
+    font-size: 13px;
+    color: #333;
+    width: 120px;
+}
+
+.modal-form input,
+.modal-form select {
+    flex: 1;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+}
+
+.modal-submit {
+    width: 150px;
+    height: 35px;
+    display: block;
+    margin: 20px auto 0;
+}

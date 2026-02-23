@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallkey - Agent Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Top Yellow Header -->
+    <header class="header-top">
+        <div class="header-logo">
+            <span class="com">.com</span>
+            <h1>Vallkey</h1>
+        </div>
+        <div class="header-user-info">
+            <span class="badge black">agent</span> <span class="username">mdshaker</span>
+            <span class="badge black">Main</span> <span class="balance">PBU 0.00</span>
+            <button class="btn-refresh">↻</button>
+        </div>
+    </header>
+
+    <!-- Sub Navigation Bar (Dark) -->
+    <nav class="sub-nav">
+        <div class="nav-left">
+            <button class="hamburger" id="hamburgerMenu">≡</button>
+        </div>
+        <div class="nav-right">
+            <span>Time Zone : GMT+5:30</span>
+            <a href="#" id="logoutBtn" class="logout">Logout ➔</a>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu (Hidden by default) -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-item active">Downline List</div>
+        <div class="sidebar-item">My Account</div>
+        <div class="sidebar-item">My Report</div>
+        <div class="sidebar-item">BetList</div>
+        <div class="sidebar-item">Risk Management</div>
+        <div class="sidebar-item">Banking</div>
+        <div class="sidebar-item">Admin Setting</div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="dashboard-content">
+        <div class="news-bar">
+            <span>🎙 News</span>
+            <marquee width="90%" behavior="scroll" direction="left" scrollamount="4">
+                Welcome to Vallkey Agent Dashboard!
+            </marquee>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <div class="search-input-wrapper">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Find member...">
+                </div>
+                <button class="btn-yellow">Search</button>
+                <div class="status-filter">
+                    <b>Status</b>
+                    <select>
+                        <option>Active</option>
+                        <option>Suspend</option>
+                        <option>Locked</option>
+                    </select>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button class="btn-grey" id="addUserBtn">👤 + Add User</button>
+                <button class="btn-grey square">↻</button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card">
+                <div class="label">Total Balance</div>
+                <div class="value">PBU 1.98</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Exposure</div>
+                <div class="value red">PBU 0.00</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Avail. bal.</div>
+                <div class="value">PBU 1.98</div>
+            </div>
+            <div class="card">
+                <div class="label">Balance</div>
+                <div class="value">PBU 0.00</div>
+            </div>
+            <div class="card">
+                <div class="label">Available Balance</div>
+                <div class="value">PBU 1.98</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Player Balance</div>
+                <div class="value">PBU 1.98</div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Sr .No.</th>
+                        <th>Account</th>
+                        <th>Website Name</th>
+                        <th>Credit Ref.</th>
+                        <th>Balance</th>
+                        <th>Exposure</th>
+                        <th>Avail. bal.</th>
+                        <th>Exposure Limit</th>
+                        <th>Reference P/L</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="userListTable">
+                    <!-- Example row -->
+                    <tr>
+                        <td>1</td>
+                        <td><span class="badge blue">CL</span> arif0</td>
+                        <td></td>
+                        <td><a href="#">0.00 ✎</a></td>
+                        <td>0.00</td>
+                        <td><span class="exposure-box red">0.00</span></td>
+                        <td>0.00</td>
+                        <td>1,000.00</td>
+                        <td>0</td>
+                        <td><span class="status-badge"><span class="dot"></span> Active</span></td>
+                        <td class="action-cell">
+                            <div class="btn-group">
+                                <button>⇅</button>
+                                <button>☰</button>
+                                <button>⚙</button>
+                                <button>👤</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add User Modal -->
+    <div class="modal-overlay" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add User</h2>
+                <button class="close-btn" id="closeModal">✖</button>
+            </div>
+            <form class="modal-form" id="addUserForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="newEmail" placeholder="Enter Email" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="newUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter Password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" placeholder="Confirm Password" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Time Zone</label>
+                    <select>
+                        <option>Asia/Kolkata</option>
+                        <option>GMT+5:30</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Commission</label>
+                    <input type="number" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Exposure Limit</label>
+                    <input type="number" id="newExposure" value="1000">
+                </div>
+
+                <button type="submit" class="btn-yellow modal-submit">Create</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

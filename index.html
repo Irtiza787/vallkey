@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallkey Live</title>
+    <meta name="description" content="Vallkey - Professional Sports Trading Platform">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-text"><i class="fa-solid fa-bolt logo-icon"></i> VALLKEY</span>
+                <span class="live-badge">LIVE</span>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-search search-icon"></i>
+                <input type="text" placeholder="Search Event" id="search-input">
+            </div>
+
+            <div class="header-right" id="header-auth-panel">
+                <!-- Login View by default -->
+                <div class="login-form" id="login-form">
+                    <div class="user-icon"><i class="fa-solid fa-user"></i></div>
+                    <input type="text" id="username" placeholder="Username" value="Si000">
+                    <input type="password" id="password" placeholder="Password" value="abcd1234">
+                    <input type="text" id="captcha-input" placeholder="0000" maxlength="4">
+                    <div class="captcha-img" id="captcha-number">5821</div>
+                    <button class="btn-login" id="btn-login">Login <i
+                            class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                    <div id="login-error" class="login-error"></div>
+                </div>
+
+                <!-- Logged In View (Hidden by default) -->
+                <div class="logged-in-panel" id="logged-in-panel" style="display: none;">
+                    <div class="balance-box">
+                        <span class="bal-label">Main Balance</span>
+                        <span class="bal-value">0.00</span>
+                        <span class="exp-label">Exposure</span>
+                        <span class="exp-value">0.00</span>
+                    </div>
+                    <button class="timezone-btn">+4</button>
+                    <button class="btn-refresh"><i class="fa-solid fa-rotate-right"></i></button>
+                    <div class="my-account-dropdown">
+                        <span class="my-acc-btn"><i class="fa-solid fa-user"></i> My Account <i
+                                class="fa-solid fa-caret-down"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOP NAVIGATION -->
+    <nav class="top-nav">
+        <div class="nav-content">
+            <ul class="nav-links">
+                <li class="active"><a href="#">Home</a></li>
+                <li><a href="#">In-Play</a></li>
+                <li><a href="#">Multi Markets</a></li>
+                <li><a href="#" class="sport-tab">Cricket <span class="badge">7</span></a></li>
+                <li><a href="#" class="sport-tab">Soccer <span class="badge">17</span></a></li>
+                <li><a href="#" class="sport-tab">Tennis <span class="badge">6</span></a></li>
+                <li><a href="#">Casino</a></li>
+            </ul>
+            <div class="nav-right">
+                <span class="time-zone">Time Zone : <strong id="clock">GMT+5:30</strong></span>
+                <label class="one-click-bet">
+                    <input type="checkbox" id="one-click-toggle"> <span class="toggle-track"><span
+                            class="toggle-thumb"></span></span> One Click Bet
+                </label>
+                <button class="btn-setting" id="btn-setting">Setting <i class="fa-solid fa-gear"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <main id="app-container">
+        <!-- Landing View/Dashboard View injected via JS -->
+    </main>
+
+    <!-- Right Sidebar Settings Modal (Hidden originally) -->
+    <aside class="settings-sidebar" id="settings-sidebar" style="display: none;">
+        <div class="settings-header">
+            <h4><span class="username-display">si000</span></h4>
+            <span class="tz-display">GMT+5:30</span>
+        </div>
+        <div class="settings-body">
+            <div class="setting-group stake-group">
+                <label>Default stake</label>
+                <input type="number" value="0" class="stake-input">
+            </div>
+            <div class="setting-group">
+                <div class="stake-header">Stake <button class="btn-edit-stake">Edit <i
+                            class="fa-solid fa-pen"></i></button></div>
+                <div class="stake-grid">
+                    <button>10</button><button>20</button><button>40</button><button>60</button>
+                    <button>100</button><button>200</button><button>500</button><button>1000</button>
+                </div>
+            </div>
+            <div class="setting-group">
+                <label>Odds</label>
+                <label class="checkbox-label"><input type="checkbox" checked> Highlight when odds change</label>
+            </div>
+            <div class="setting-group">
+                <label>FancyBet</label>
+                <label class="checkbox-label"><input type="checkbox" checked> Accept Any Odds</label>
+            </div>
+            <div class="setting-group">
+                <label>SportsBook</label>
+                <label class="checkbox-label"><input type="checkbox" checked> Accept Any Odds</label>
+            </div>
+            <div class="setting-group">
+                <label>Binary</label>
+                <label class="checkbox-label"><input type="checkbox" checked> Accept Any Price</label>
+            </div>
+            <div class="settings-actions">
+                <button class="btn-cancel" id="btn-close-settings">Cancel</button>
+                <button class="btn-save">Save</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Templates definitions for JavaScript injecting into app-container -->
+    <template id="landing-view-template">
+        <div class="landing-grid">
+            <div class="banner banner-sports">
+                <div class="banner-content">
+                    <h2>Sports</h2>
+                    <div class="live-games-count">
+                        <div class="game-row"><span>Cricket</span> <span class="count-tag">3</span></div>
+                        <div class="game-row"><span>Soccer</span> <span class="count-tag">8</span></div>
+                        <div class="game-row"><span>Tennis</span> <span class="count-tag">24</span></div>
+                    </div>
+                </div>
+                <a href="#" class="play-now">Play Now</a>
+            </div>
+            <div class="banner banner-kabaddi">
+                <div class="banner-content">
+                    <h2>Kabaddi</h2>
+                </div>
+                <a href="#" class="play-now">Play Now</a>
+            </div>
+            <div class="banner banner-blog">
+                <div class="banner-content center-content">
+                    <h2>BLOG</h2>
+                    <p>NEWS | SPORTING INFO. ETC</p>
+                </div>
+            </div>
+            <div class="banner banner-virtual">
+                <div class="banner-content">
+                    <h2>Virtual Cricket</h2>
+                </div>
+                <a href="#" class="play-now">Play Now</a>
+            </div>
+        </div>
+    </template>
+
+    <template id="dashboard-view-template">
+        <div class="dashboard-layout">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar">
+                <div class="sidebar-header">Sports</div>
+                <ul class="sport-list">
+                    <li><a href="#">All Sports</a></li>
+                    <li class="active-sport"><a href="#">Cricket</a></li>
+                    <li class="section-title">Common</li>
+                    <li><a href="#">National T20 Cup</a></li>
+                    <li><a href="#">Boland Super League</a></li>
+                    <li><a href="#">ICC Men's T20 World Cup</a></li>
+                    <li><a href="#">Womens One Day Internationals</a></li>
+                    <li><a href="#">Australia NCL Women</a></li>
+                    <li><a href="#">Caribbean Premier League SRL</a></li>
+                    <li><a href="#">Big Bash League SRL</a></li>
+                    <li><a href="#">Pakistan Super League SRL</a></li>
+                    <li><a href="#">Indian Premier League SRL</a></li>
+                    <li><a href="#">SA20 SRL</a></li>
+                    <li><a href="#">Super Smash SRL</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section class="main-content">
+                <div class="highlight-banner">
+                    <div class="banner-title">
+                        <h2>T20 Series Highlights</h2>
+                        <span class="sub-badge">LIVE</span>
+                    </div>
+                </div>
+
+                <div class="events-container">
+                    <div class="events-header">
+                        <h3>Sports Highlights</h3>
+                        <div class="view-by">
+                            View by
+                            <select>
+                                <option>Time</option>
+                                <option>Competitions</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="events-table-controls">
+                        <div class="spacer"></div>
+                        <div class="col-head">Matched</div>
+                        <div class="col-head">1</div>
+                        <div class="col-head">X</div>
+                        <div class="col-head">2</div>
+                    </div>
+
+                    <div class="events-list" id="events-list">
+                        <!-- Event Rows injected here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

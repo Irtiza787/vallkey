@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallkey - Sports Exchange</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sports.css">
+    <script type="module" src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Top Header Navigation (Same as index) -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container" onclick="window.location.href='index.html'" style="cursor:pointer">
+                <h1 class="logo-text">Vallkey</h1>
+                <span class="live-badge">LIVE</span>
+            </div>
+
+            <div class="search-container">
+                <i class="search-icon">🔍</i>
+                <input type="text" placeholder="Search Event" class="search-input">
+            </div>
+
+            <div class="user-stats">
+                <span class="stat-label">Main Balance</span> <strong class="stat-val">0.00</strong>
+                <span class="stat-label">Exposure</span> <strong class="stat-val red">0.00</strong>
+                <button class="btn-refresh">↻</button>
+                <div class="dropdown">
+                    <button class="account-btn">👤 My Account ▾</button>
+                    <div class="dropdown-content">
+                        <a href="#">My Profile</a>
+                        <a href="#">Balance Overview</a>
+                        <a href="#">Account Statement</a>
+                        <a href="#">My Bets</a>
+                        <a href="#">Bets History</a>
+                        <a href="#">Profit & Loss</a>
+                        <a href="#">Activity Log</a>
+                        <a href="index.html" style="background:#6c757d; color:white; text-align:center;">LOGOUT ➔</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Yellow Navigation -->
+    <nav class="second-header">
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="sports.html" class="nav-item active">In-Play</a>
+            <a href="sports.html" class="nav-item">Multi Markets</a>
+            <a href="sports.html" class="nav-item sports-tab">Cricket <span class="badge">5</span></a>
+            <a href="sports.html" class="nav-item sports-tab">Soccer <span class="badge">10</span></a>
+            <a href="sports.html" class="nav-item sports-tab">Tennis <span class="badge">5</span></a>
+            <a href="#" class="nav-item">Casino</a>
+        </div>
+        <div class="nav-right">
+            <span class="time-zone">Time Zone : <strong>GMT+5:30</strong></span>
+            <label class="one-click-bet">
+                <input type="checkbox"> One Click Bet
+            </label>
+            <a href="#" class="nav-setting">Setting ⚙️</a>
+        </div>
+    </nav>
+
+    <!-- Main Sports Layout -->
+    <main class="sports-layout">
+
+        <!-- Left / Center Content : Matches -->
+        <div class="matches-container">
+            <div class="time-tabs">
+                <button class="time-tab active">Inplay</button>
+                <button class="time-tab">Today</button>
+                <button class="time-tab">Tomorrow</button>
+            </div>
+
+            <!-- Cricket Section -->
+            <div class="sport-section">
+                <div class="sport-header">
+                    <span>Cricket</span>
+                    <span>➖</span>
+                </div>
+                <!-- Odds Header -->
+                <div class="odds-header">
+                    <div class="empty-space"></div>
+                    <div class="matched-col">Matched</div>
+                    <div class="odds-col">1</div>
+                    <div class="odds-col">x</div>
+                    <div class="odds-col">2</div>
+                </div>
+
+                <!-- Match List -->
+                <div class="match-list">
+                    <!-- Match 1 -->
+                    <div class="match-row">
+                        <div class="match-info">
+                            <span class="green-dot"></span>
+                            <a href="#">Hobart Hurricanes T20 v Melbourne Renegades</a>
+                            <div class="match-status">In-Play <span>🕹</span></div>
+                        </div>
+                        <div class="matched-val">USD 141,204</div>
+
+                        <div class="odds-group">
+                            <button class="btn-back">1.96</button>
+                            <button class="btn-lay">2</button>
+                        </div>
+                        <div class="odds-group">
+                            <button class="btn-back disabled">---</button>
+                            <button class="btn-lay disabled">---</button>
+                        </div>
+                        <div class="odds-group">
+                            <button class="btn-back">2</button>
+                            <button class="btn-lay">2.04</button>
+                        </div>
+                        <div class="pin-icon">📌</div>
+                    </div>
+
+                    <!-- Match 2 -->
+                    <div class="match-row">
+                        <div class="match-info">
+                            <span class="green-dot"></span>
+                            <a href="#">Chennai Super Kings v Sunrisers Hyderabad</a>
+                            <div class="match-status">In-Play <span>🕹</span></div>
+                        </div>
+                        <div class="matched-val">USD 45,100</div>
+
+                        <div class="odds-group">
+                            <button class="btn-back">1.45</button>
+                            <button class="btn-lay">1.46</button>
+                        </div>
+                        <div class="odds-group">
+                            <button class="btn-back disabled">---</button>
+                            <button class="btn-lay disabled">---</button>
+                        </div>
+                        <div class="odds-group">
+                            <button class="btn-back">2.9</button>
+                            <button class="btn-lay">3.00</button>
+                        </div>
+                        <div class="pin-icon">📌</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tennis Section -->
+            <div class="sport-section">
+                <div class="sport-header">
+                    <span>Tennis</span>
+                    <span>➖</span>
+                </div>
+                <!-- Odds Header -->
+                <div class="odds-header">
+                    <div class="empty-space"></div>
+                    <div class="matched-col">Matched</div>
+                    <div class="odds-col">1</div>
+                    <div class="odds-col"></div>
+                    <div class="odds-col">2</div>
+                </div>
+
+                <!-- Match List -->
+                <div class="match-list">
+                    <div class="match-row">
+                        <div class="match-info">
+                            <span class="green-dot"></span>
+                            <a href="#">Tabilo v Etcheverry</a>
+                            <div class="match-status">In-Play <span>🕹</span></div>
+                        </div>
+                        <div class="matched-val">USD 5,200</div>
+
+                        <div class="odds-group">
+                            <button class="btn-back">10.5</button>
+                            <button class="btn-lay">11</button>
+                        </div>
+                        <div class="odds-group" style="visibility:hidden">
+                            <button class="btn-back">---</button>
+                            <button class="btn-lay">---</button>
+                        </div>
+                        <div class="odds-group">
+                            <button class="btn-back">1.1</button>
+                            <button class="btn-lay">1.11</button>
+                        </div>
+                        <div class="pin-icon">📌</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Side : Bet Slip -->
+        <aside class="bet-slip">
+            <div class="slip-header">
+                <span>Bet Slip</span>
+                <span>➖</span>
+            </div>
+            <div class="slip-body">
+                Click on the odds to add selections to the betslip.
+            </div>
+        </aside>
+
+    </main>
+
+</body>
+
+</html>
